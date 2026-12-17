@@ -1,0 +1,77 @@
+import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import { nav, site } from '../content/site.js';
+import Link from './Link.jsx';
+import Ph from './Ph.jsx';
+import { useMotion } from './Motion.jsx';
+
+function Clock() {
+  const fmt = () => new Date().toLocaleTimeString('en-GB', { timeZone: site.timezone, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const [t, setT] = useState(fmt);
+  useEffect(() => { const i = setInterval(() => setT(fmt()), 1000); return () => clearInterval(i); }, []);
+  return <span className="clock" aria-hidden="true">{t} {site.timezoneLabel}</span>;
+}
+
+export default function Header() {
+  const { pathname } = useLocation();
+  const { lock } = useMotion();
+  const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [solid, setSolid] = useState(false);
+  const panel = useRef(null);
+  const button = useRef(null);
+
+  useEffect(() => { setOpen(false); setHidden(false); }, [pathname]);
+
+  useEffect(() => {
+    let last = window.scrollY;
+    const f = () => {
+      const y = window.scrollY;
+      setSolid(y > 40);
+      if (Math.abs(y - last) > 6) { setHidden(y > last && y > 160); last = y; }
+    };
+    window.addEventListener('scroll', f, { passive: true });
+    return () => window.removeEventListener('scroll', f);
+  }, []);
+
+  useEffect(() => {
+    lock(open);
+    if (!open) return undefined;
+    const links = () => [button.current, ...panel.current.querySelectorAll('a')];
+    links()[1]?.focus();
+    const key = (e) => {
+      if (e.key === 'Escape') { setOpen(false); button.current?.focus(); }
+      if (e.key !== 'Tab') return;
+      const l = links(); const i = l.indexOf(document.activeElement);
+      e.preventDefault();
+      l[(i + (e.shiftKey ? -1 : 1) + l.length) % l.length].focus();
+    };
+    const wide = window.matchMedia('(min-width: 821px)');
+    const close = () => wide.matches && setOpen(false);
+    document.addEventListener('keydown', key); wide.addEventListener('change', close);
+    return () => { document.removeEventListener('keydown', key); wide.removeEventListener('change', close); lock(false); };
+  }, [open, lock]);
+
+  const current = (to) => (pathname === to || pathname.startsWith(`${to}/`) ? 'page' : undefined);
+
+  return (
+    <header className={`header ${hidden && !open ? 'is-hidden' : ''} ${solid || open ? 'is-solid' : ''}`}>
+      <Link to="/" className="brand">{site.brand}</Link>
+      <nav className="nav" aria-label="Navigasi utama">
+        {nav.map((n) => <Link key={n.to} to={n.to} aria-current={current(n.to)}>{n.label}</Link>)}
+      </nav>
+      <Clock />
+      <button ref={button} type="button" className="menu-btn" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
+        {open ? 'Close' : 'Menu'}
+      </button>
+      <div id="menu" ref={panel} className={`menu ${open ? 'is-open' : ''}`} inert={!open}>
+        <nav aria-label="Menu">
+          {[{ to: '/', label: 'Home' }, ...nav].map((n, i) => (
+            <Link key={n.to} to={n.to} style={{ '--i': i }} aria-current={(n.to === '/' ? pathname === '/' : current(n.to)) ? 'page' : undefined} onClick={() => setOpen(false)}>{n.label}</Link>
+          ))}
+        </nav>
+        <p><Ph>{site.contact.email}</Ph><br /><Ph>{site.contact.location}</Ph></p>
+      </div>
+    </header>
+  );
+}
