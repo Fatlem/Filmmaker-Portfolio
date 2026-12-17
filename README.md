@@ -40,7 +40,10 @@ aman dipublikasikan. Figur manusianya memakai model dasar MakeHuman (CC0).
 
 ### Video
 
-Isi `video` dengan tautan YouTube, Vimeo, atau file `/media/trailer.mp4`.
+Isi `video` dengan tautan YouTube, Vimeo, atau file `/media/trailer.mp4`. Karya yang punya video
+bisa diputar langsung dari halaman Portfolio: klik di tampilan Wall, atau "Play trailer" di Grid.
+
+Showreel tanpa suara bisa dijadikan latar homepage lewat `showreel` di `site.js`.
 
 ## Form Contact
 

@@ -11,6 +11,10 @@ export const site = {
   tagline: 'Every Frame Tells a Story.',
   description: 'Portfolio film pendek, dokumenter, sinematografi, dan penyuntingan.',
 
+  // Showreel tanpa suara sebagai latar homepage, mis. '/media/showreel.mp4'.
+  // Sarankan 10–20 detik, 1280x720, di bawah 5 MB. Kosong = latar dari still film.
+  showreel: '',
+
   // Jam di header. Pakai nama zona IANA.
   timezone: 'Asia/Jakarta',
   timezoneLabel: 'WIB',
@@ -25,6 +29,8 @@ export const site = {
   // url kosong = tampil sebagai placeholder, bukan tautan mati.
   socials: [
     { label: 'Instagram', handle: '[@instagram]', url: '' },
+    // WhatsApp: url 'https://wa.me/62xxxxxxxxxxx' (tanpa 0 di depan)
+    { label: 'WhatsApp', handle: '[+62 nomor WhatsApp]', url: '' },
     { label: 'Vimeo', handle: '[vimeo.com/nama]', url: '' },
     { label: 'YouTube', handle: '[youtube.com/@nama]', url: '' },
   ],

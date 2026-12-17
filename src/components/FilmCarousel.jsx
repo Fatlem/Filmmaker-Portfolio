@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { site } from '../content/site.js';
 import { projects } from '../content/projects.js';
 import { asset, mod, prefersReducedMotion, sized } from '../lib/utils.js';
 import Link from './Link.jsx';
@@ -98,8 +99,8 @@ export default function FilmCarousel({ ready, children }) {
 
   return (
     <section className={`hero ${ready ? 'is-ready' : ''}`} ref={hero} aria-roledescription="carousel" aria-label="Karya unggulan">
-      <div className="hero-bg" aria-hidden="true">
-        {projects.map((x, i) => (
+      <div className={`hero-bg ${site.showreel ? 'has-reel' : ''}`} aria-hidden="true">
+        {site.showreel ? <video src={asset(site.showreel)} muted loop playsInline autoPlay={!prefersReducedMotion()} preload="auto" /> : projects.map((x, i) => (
           Math.abs(i - index) < 2 || Math.abs(i - index) === n - 1
             ? <img key={x.slug} src={sized(x.poster, 640)} alt="" className={i === index ? 'on' : ''} /> : null
         ))}
