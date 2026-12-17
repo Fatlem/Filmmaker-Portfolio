@@ -116,6 +116,7 @@ export class FilmStrip {
     if (f.state !== 'idle') return;
     f.state = 'loading';
     const img = new Image();
+    img.crossOrigin = 'anonymous'; // gambar CMS beda domain, WebGL butuh izin CORS
     img.decoding = 'async';
     img.onload = () => {
       if (this.dead) return;

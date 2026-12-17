@@ -40,7 +40,7 @@ export default function Theater({ items, at, onChange }) {
               : <video src={v.src} controls autoPlay playsInline />}
           </div>
           <div className="lightbox-bar">
-            <p aria-live="polite"><b className="serif">{p.title}</b> Dir. <Ph>{p.credits.director}</Ph></p>
+            <p aria-live="polite"><b className="serif">{p.title}</b>{p.credits.director && <> Dir. <Ph>{p.credits.director}</Ph></>}</p>
             <Link className="line theater-more" to={`/portfolio/${p.slug}`}>View project</Link>
             {items.length > 1 && (
               <>

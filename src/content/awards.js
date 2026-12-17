@@ -1,4 +1,5 @@
 /**
+ * Data contoh. Saat CMS aktif, isinya diganti data dari Sanity (lihat src/cms).
  * PENGHARGAAN
  * -----------
  * Biarkan kosong selama belum ada. Halaman Awards akan mengatakannya apa adanya.
@@ -16,4 +17,6 @@
  *   imageAlt: 'Sertifikat ...',
  * }
  */
-export const awards = [];
+export let awards = [];
+
+export const setAwards = (v) => { awards = v; };

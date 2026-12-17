@@ -7,5 +7,5 @@ export const Email = () => (isPlaceholder(site.contact.email)
   : <a className="line" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>);
 
 export const Social = ({ s, label = false }) => (s.url
-  ? <a className="line" href={s.url} target="_blank" rel="noreferrer">{label ? s.label : s.handle}</a>
+  ? <a className="line" href={s.url} target="_blank" rel="noreferrer">{label ? s.label : s.handle || s.label}</a>
   : <Ph>{label ? `[${s.label}]` : s.handle}</Ph>);

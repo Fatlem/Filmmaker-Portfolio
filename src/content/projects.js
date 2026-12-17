@@ -1,4 +1,5 @@
 /**
+ * Data contoh. Saat CMS aktif, isinya diganti data dari Sanity (lihat src/cms).
  * DAFTAR KARYA
  * ------------
  * Satu objek = satu film = satu halaman detail di /portfolio/<slug>.
@@ -58,7 +59,7 @@ const film = (id, data, alts) => {
   return { ...blank, ...data, poster: images[0].src, posterAlt: images[0].alt, stills: images };
 };
 
-export const projects = [
+export let projects = [
   film('lorong', {
     slug: 'lorong-hujan',
     title: 'Lorong Hujan',
@@ -176,3 +177,5 @@ export const getNextProject = (slug) => {
   const i = projects.findIndex((p) => p.slug === slug);
   return projects[(i + 1) % projects.length];
 };
+
+export const setProjects = (v) => { projects = v; };

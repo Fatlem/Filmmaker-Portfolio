@@ -150,7 +150,7 @@ button.play:hover { background: var(--bg); color: var(--text); }
 .contact-cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3vw, 52px); padding-block: var(--gap) clamp(60px, 8vw, 120px); }
 .contact-pic { position: relative; display: flex; }
 .contact-pic > .still { width: 100%; min-height: 100%; }
-.contact-pic > .still img { position: absolute; inset: 0; object-position: 50% 30%; }
+.contact-pic > .still img { position: absolute; inset: 0; }
 .contact-pic dl { position: absolute; left: 12px; bottom: 12px; background: var(--bg); padding: 18px 24px 18px 20px; font-size: 15px; max-width: calc(100% - 24px); }
 .contact-pic dl > div { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding-block: 4px; }
 .contact-pic dt { color: #a5a5a5; }
@@ -173,6 +173,11 @@ button.play:hover { background: var(--bg); color: var(--text); }
 .form-status { max-width: 46ch; font-size: 15px; }
 .form-status p { border-left: 1px solid var(--text); padding-left: 14px; animation: fade .5s both; }
 .form-status .line { background-size: 100% 1px; }
+
+/* CMS belum terjangkau */
+.offline { min-height: 100vh; display: grid; align-content: center; justify-items: start; gap: 18px; padding: var(--pad); }
+.offline h1 { font-size: clamp(40px, 7vw, 110px); line-height: 1; }
+.about-bio p, .synopsis, .approach li p, .bts-text p, .home-about-text p { white-space: pre-line; }
 
 /* 404 */
 .lost { position: relative; height: 100svh; min-height: 480px; display: flex; align-items: flex-end; }

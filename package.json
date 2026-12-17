@@ -1,7 +1,7 @@
 {
   "name": "filmmaker-portfolio",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,10 +11,14 @@
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^5.3.1",
     "@fontsource/libre-caslon-display": "^5.3.1",
+    "@sanity/icons": "^5.4.1",
+    "@sanity/orderable-document-list": "^3.0.2",
     "lenis": "^1.3.31",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.8",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0",
     "three": "^0.187.0"
   },
   "devDependencies": {
@@ -22,6 +26,6 @@
     "vite": "^8.4.4"
   },
   "engines": {
-    "node": "^20.19.0 || >=22.12.0"
+    "node": ">=22.21"
   }
 }

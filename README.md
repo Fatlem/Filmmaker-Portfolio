@@ -1,6 +1,7 @@
 # Filmmaker Portfolio
 
-Website portfolio film: React + Vite, film strip 3D dengan three.js, smooth scroll dengan Lenis.
+Website portfolio film: React + Vite, film strip 3D dengan three.js, smooth scroll dengan Lenis,
+konten dari Sanity CMS.
 
 ## Menjalankan
 
@@ -11,45 +12,41 @@ npm run build    # hasil di /dist
 npm run preview  # cek hasil build
 ```
 
-Perlu Node 20.19+ atau 22.12+.
+Perlu Node 22.21 atau lebih baru.
 
-## Mengganti konten
+## Mengganti konten (CMS)
 
-Semua konten ada di `src/content/`. Komponen tidak perlu disentuh.
+Semua isi situs diedit di **/studio** (mis. `https://domain-kamu/studio`), tanpa menyentuh kode.
 
-| File | Isi |
+| Menu | Isi |
 | --- | --- |
-| `site.js` | Nama, email, media sosial, lokasi, tagline, jam, keterangan footer |
-| `projects.js` | Daftar film, kategori, kredit, video, still, behind the scenes |
-| `about.js` | Bio, pendidikan, pengalaman, skill, software, My Creative Approach |
-| `awards.js` | Penghargaan. Kosong secara default |
+| Film | Judul, gambar utama, still, trailer, kredit, behind the scenes. Geser untuk mengurutkan |
+| Penghargaan | Festival dan sertifikat. Kosong = section di homepage tidak tampil |
+| Halaman About | Foto, bio, pendidikan, pengalaman, skill, My Creative Approach |
+| Pengaturan situs & kontak | Nama, email, media sosial, WhatsApp, showreel, alamat form |
 
-Teks dalam `[kurung siku]`, tahun `20XX`, dan durasi `00:00` adalah placeholder. Teks berkurung
-tampil redup dan tidak pernah menjadi tautan; ganti isinya dan tampilannya kembali normal.
-Judul film dan sinopsis juga placeholder. Setelah semua data asli masuk, ubah
-`showPlaceholderNotice` di `site.js` menjadi `false`.
+- Perubahan baru tampil di situs setelah tombol **Publish** ditekan. Tunggu sekitar satu menit, lalu refresh.
+- Kolom yang dikosongkan tidak ditampilkan di situs.
+- Teks dalam `[kurung siku]` dianggap placeholder: tampil redup dan tidak menjadi tautan.
+- Titik fokus gambar (ikon crop di Studio) menentukan bagian yang tetap terlihat di layar sempit.
 
-### Gambar sendiri
+### Memberi akses ke klien
 
-Taruh file di `public/media/`, lalu tulis path-nya di konten, misalnya `/media/poster.jpg`.
-Ukuran yang disarankan: 16:9, lebar 1600–2000 px, di bawah 400 KB (WebP atau JPG).
-Pakai `focusX` (0 sampai 1) bila subjeknya tidak di tengah.
+Buka https://www.sanity.io/manage, pilih project Filmmaker Portfolio, lalu Members > Invite.
 
-Still bawaan di `public/stills/` adalah render 3D orisinal, bukan potongan film siapa pun, jadi
-aman dipublikasikan. Figur manusianya memakai model dasar MakeHuman (CC0).
+### Ganti domain
 
-### Video
+Setiap domain baru harus didaftarkan: sanity.io/manage > API > CORS origins > Add, isi
+`https://domain-baru.com` dan centang Allow credentials. Tanpa ini situs tidak bisa memuat isinya.
 
-Isi `video` dengan tautan YouTube, Vimeo, atau file `/media/trailer.mp4`. Karya yang punya video
-bisa diputar langsung dari halaman Portfolio: klik di tampilan Wall, atau "Play trailer" di Grid.
+### Project Sanity lain
 
-Showreel tanpa suara bisa dijadikan latar homepage lewat `showreel` di `site.js`.
+Isi `VITE_SANITY_PROJECT_ID` dan `VITE_SANITY_DATASET`. Keduanya bukan rahasia. Jangan pernah
+menaruh token Sanity di project ini. `VITE_CMS=off` memakai data contoh di `src/content/`.
 
 ## Form Contact
 
-Form mengirim POST JSON ke alamat di `VITE_CONTACT_ENDPOINT`. Salin `.env.example` menjadi `.env`,
-isi endpoint-nya (misalnya dari Formspree), lalu build ulang. Di Netlify atau Vercel, isi lewat
-Environment Variables. Selama kosong, form memberi tahu pengunjung bahwa pesan belum terkirim.
+Isi alamat pengiriman (misalnya dari Formspree) di Studio > Pengaturan situs & kontak > Kontak. Selama kosong, form memberi tahu pengunjung bahwa pesan belum terkirim.
 
 ## Deploy
 
@@ -60,9 +57,11 @@ Build command `npm run build`, folder hasil `dist`.
 
 ```
 src/
-  content/      data yang diedit
+  cms/          pengambil data dari Sanity (config, query, load)
+  content/      data contoh, dipakai bila VITE_CMS=off
   pages/        satu file per halaman
   components/   FilmCarousel, ContactForm, Gallery, VideoPlayer, Header, dan lainnya
   lib/          filmstrip.js (three.js), utils.js
   styles/       base.css, home.css, pages.css
+studio/         halaman admin /studio dan skema kontennya
 ```

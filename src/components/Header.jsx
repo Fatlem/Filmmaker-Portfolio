@@ -70,7 +70,7 @@ export default function Header() {
             <Link key={n.to} to={n.to} style={{ '--i': i }} aria-current={(n.to === '/' ? pathname === '/' : current(n.to)) ? 'page' : undefined} onClick={() => setOpen(false)}>{n.label}</Link>
           ))}
         </nav>
-        <p><Ph>{site.contact.email}</Ph><br /><Ph>{site.contact.location}</Ph></p>
+        <p>{[site.contact.email, site.contact.location].filter(Boolean).map((x) => <span key={x}><Ph>{x}</Ph><br /></span>)}</p>
       </div>
     </header>
   );

@@ -1,11 +1,12 @@
 /**
+ * Data contoh. Saat CMS aktif, isinya diganti data dari Sanity (lihat src/cms).
  * IDENTITAS & KONTAK
  * ------------------
  * Semua teks dalam [kurung siku] adalah placeholder. Di halaman, placeholder
  * tampil redup dan tidak pernah dijadikan tautan. Ganti teksnya (tanpa kurung)
  * dan tampilannya otomatis berubah normal.
  */
-export const site = {
+export let site = {
   brand: 'Filmmaker Portfolio',
   name: '[Nama Filmmaker]',
   tagline: 'Every Frame Tells a Story.',
@@ -22,9 +23,11 @@ export const site = {
   contact: {
     email: '[email@domain.com]',
     location: '[Kota, Negara]',
-    image: '/stills/punggung-1.webp',
-    imageAlt: 'Seorang pria bermantel gelap berdiri membelakangi kamera di depan dinding ubin',
+    image: { src: '/stills/punggung-1.webp', alt: 'Seorang pria bermantel gelap berdiri membelakangi kamera di depan dinding ubin', focusY: 0.3 },
   },
+
+  // Gambar lebar di bagian profil homepage
+  aboutImage: { src: '/stills/setfilm-1.webp', alt: 'Suasana set film dengan kamera, lampu, dan boom' },
 
   // url kosong = tampil sebagai placeholder, bukan tautan mati.
   socials: [
@@ -46,3 +49,5 @@ export const nav = [
   { to: '/awards', label: 'Awards' },
   { to: '/contact', label: 'Contact' },
 ];
+
+export const setSite = (v) => { site = v; };

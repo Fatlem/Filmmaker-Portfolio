@@ -6,7 +6,11 @@ import Link from './Link.jsx';
 import Ph from './Ph.jsx';
 import { useMotion } from './Motion.jsx';
 
-const n = projects.length;
+// silinder butuh minimal lima frame; film yang sedikit diulang agar strip tetap penuh
+const reel = projects.length && projects.length < 5
+  ? Array.from({ length: Math.ceil(5 / projects.length) }, () => projects).flat()
+  : projects;
+const n = reel.length;
 
 /** Hero homepage: film strip 3D + judul + kontrol. `ready` = loader selesai. */
 export default function FilmCarousel({ ready, children }) {
@@ -18,15 +22,15 @@ export default function FilmCarousel({ ready, children }) {
   const title = useRef(null);
   const strip = useRef(null);
   const drag = useRef(null);
-  const p = projects[index];
+  const p = reel[index];
 
   useEffect(() => {
     let dead = false;
     import('../lib/filmstrip.js').then(({ FilmStrip }) => {
       if (dead) return;
       strip.current = new FilmStrip(canvas.current, {
-        images: projects.map((x) => (window.innerWidth < 700 ? sized(x.poster, 1100) : asset(x.poster))),
-        focus: projects.map((x) => x.focusX),
+        images: reel.map((x) => (window.innerWidth < 700 ? sized(x.poster, 1100) : asset(x.poster))),
+        focus: reel.map((x) => x.focusX),
         reduced: prefersReducedMotion(),
         onIndex: setIndex,
         onLayout: ({ width, height, top }) => {
@@ -94,15 +98,15 @@ export default function FilmCarousel({ ready, children }) {
     if (e.type === 'pointercancel') return;
     const r = hero.current.getBoundingClientRect();
     const off = e.clientX - (r.left + r.width / 2); const half = strip.current.frameW / 2;
-    if (Math.abs(off) < half) go(`/portfolio/${projects[strip.current.active].slug}`); else step(Math.sign(off));
+    if (Math.abs(off) < half) go(`/portfolio/${reel[strip.current.active].slug}`); else step(Math.sign(off));
   };
 
   return (
     <section className={`hero ${ready ? 'is-ready' : ''}`} ref={hero} aria-roledescription="carousel" aria-label="Karya unggulan">
       <div className={`hero-bg ${site.showreel ? 'has-reel' : ''}`} aria-hidden="true">
-        {site.showreel ? <video src={asset(site.showreel)} muted loop playsInline autoPlay={!prefersReducedMotion()} preload="auto" /> : projects.map((x, i) => (
+        {site.showreel ? <video src={asset(site.showreel)} muted loop playsInline autoPlay={!prefersReducedMotion()} preload="auto" /> : reel.map((x, i) => (
           Math.abs(i - index) < 2 || Math.abs(i - index) === n - 1
-            ? <img key={x.slug} src={sized(x.poster, 640)} alt="" className={i === index ? 'on' : ''} /> : null
+            ? <img key={i} src={sized(x.poster, 640)} alt="" className={i === index ? 'on' : ''} /> : null
         ))}
       </div>
       <h1 className="hero-word serif" aria-label="Portfolio">
@@ -113,14 +117,14 @@ export default function FilmCarousel({ ready, children }) {
         <canvas ref={canvas} aria-hidden="true" hidden={mode === 'css'} />
         {mode === 'css' && (
           <div className="strip-css" aria-hidden="true">
-            {[-1, 0, 1].map((d) => <img key={projects[mod(index + d, n)].slug} data-d={d} src={asset(projects[mod(index + d, n)].poster)} alt="" onClick={() => (d ? step(d) : go(`/portfolio/${p.slug}`))} />)}
+            {[-1, 0, 1].map((d) => <img key={mod(index + d, n)} data-d={d} src={asset(reel[mod(index + d, n)].poster)} alt="" onClick={() => (d ? step(d) : go(`/portfolio/${p.slug}`))} />)}
           </div>
         )}
       </div>
 
       <div className="hero-title" ref={title}>
         <Link to={`/portfolio/${p.slug}`} draggable="false"><span className="serif">{p.title}</span></Link>
-        <p><Ph>{p.role}</Ph> / {p.year}</p>
+        <p>{[p.role, p.year].filter(Boolean).map((x, i) => <span key={x}>{i > 0 && ' / '}<Ph>{x}</Ph></span>)}</p>
       </div>
 
       <div className="hero-foot">

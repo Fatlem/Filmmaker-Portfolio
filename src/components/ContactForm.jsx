@@ -3,7 +3,7 @@ import { site } from '../content/site.js';
 import { isPlaceholder } from '../lib/utils.js';
 
 const TYPES = ['Short Film', 'Documentary', 'Commercial Film', 'Music Video', 'Cinematography', 'Videography', 'Video Editing', 'Other'];
-const ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT || '';
+const ENDPOINT = site.formEndpoint || import.meta.env.VITE_CONTACT_ENDPOINT || '';
 const empty = { name: '', company: '', email: '', type: '', details: '' };
 
 const rules = {
@@ -56,7 +56,7 @@ export default function ContactForm() {
     } finally { clearTimeout(t); }
   };
 
-  const mail = isPlaceholder(site.contact.email) ? null
+  const mail = !site.contact.email || isPlaceholder(site.contact.email) ? null
     : `mailto:${site.contact.email}?subject=${encodeURIComponent(`${data.type}: ${data.name}`)}&body=${encodeURIComponent(`${data.details}\n\n${data.name}${data.company ? `, ${data.company}` : ''}\n${data.email}`)}`;
 
   return (

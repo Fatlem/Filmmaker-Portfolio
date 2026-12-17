@@ -4,7 +4,7 @@ import { prefersReducedMotion, sized } from '../lib/utils.js';
 import Link from './Link.jsx';
 
 const items = [...Array(3)].flatMap((_, k) => projects.map((p) => ({ src: p.stills[k]?.src || p.poster, slug: p.slug, title: p.title })))
-  .map((x, i, a) => a[(i * 7) % a.length]).slice(0, 22);
+  .flatMap((x, i, a) => (i ? [] : Array.from({ length: 22 }, (_, k) => a[(k * (a.length % 7 ? 7 : 5)) % a.length])));
 
 /** Pita frame yang mengalir mengikuti scroll. */
 export default function Ribbon() {

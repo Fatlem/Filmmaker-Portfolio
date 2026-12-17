@@ -7,7 +7,7 @@ import Still from '../components/Still.jsx';
 import VideoPlayer from '../components/VideoPlayer.jsx';
 import NotFound from './NotFound.jsx';
 
-const Row = ({ k, v }) => <div><dt>{k}</dt><dd><Ph>{v}</Ph></dd></div>;
+const Row = ({ k, v }) => (v ? <div><dt>{k}</dt><dd><Ph>{v}</Ph></dd></div> : null);
 
 export default function ProjectDetail() {
   const { slug } = useParams();
@@ -20,22 +20,21 @@ export default function ProjectDetail() {
   return (
     <article className="project" key={slug}>
       <header className="project-hero">
-        <Still src={p.poster} alt={p.posterAlt} focusX={p.focusX} eager parallax />
+        <Still src={p.poster} alt={p.posterAlt} focusX={p.focusX} focusY={p.focusY} eager parallax />
         <div className="wrap">
           <h1 className="serif" data-long={p.title.length > 12 || undefined}>{p.title}</h1>
-          <p><span>{p.category}</span><span>{p.year}</span><span>{p.duration}</span><span><Ph>{p.role}</Ph></span></p>
+          <p>{[p.category, p.year, p.duration, p.role].filter(Boolean).map((x) => <span key={x}><Ph>{x}</Ph></span>)}</p>
         </div>
       </header>
 
       <section className="project-intro wrap">
         <div>
-          <h2>Synopsis</h2>
-          <p className="serif synopsis" data-reveal>{p.synopsis}</p>
+          {p.synopsis && <><h2>Synopsis</h2><p className="serif synopsis" data-reveal>{p.synopsis}</p></>}
         </div>
         <dl className="facts" data-reveal>
           <Row k="Year" v={p.year} /><Row k="Duration" v={p.duration} /><Row k="Genre" v={p.genre} /><Row k="Category" v={p.category} />
           <Row k="Director" v={c.director} /><Row k="Cinematographer / DOP" v={c.dop} /><Row k="Editor" v={c.editor} />
-          {c.crew.map((x) => <Row key={x.role} k={x.role} v={x.name} />)}
+          {c.crew.map((x, i) => <Row key={i} k={x.role} v={x.name} />)}
         </dl>
       </section>
 
@@ -48,17 +47,17 @@ export default function ProjectDetail() {
         <section className="project-stills wrap"><h2>Film stills</h2><Gallery images={p.stills} title={p.title} /></section>
       )}
 
-      {bts && (
+      {(bts?.note || bts?.images.length > 0) && (
         <section className="project-bts wrap">
           <div className="bts-text"><h2>Behind the scenes</h2><p data-reveal><Ph>{bts.note}</Ph></p></div>
-          {bts.images.map((i) => <Still key={i.src} src={i.src} alt={i.alt} sizes="(max-width: 700px) 100vw, 45vw" reveal />)}
+          {bts.images.map((i) => <Still key={i.src} {...i} sizes="(max-width: 700px) 100vw, 45vw" reveal />)}
         </section>
       )}
 
-      <Link to={`/portfolio/${next.slug}`} className="next" data-cursor="View">
-        <Still src={next.poster} alt="" focusX={next.focusX} parallax />
+      {next.slug !== slug && <Link to={`/portfolio/${next.slug}`} className="next" data-cursor="View">
+        <Still src={next.poster} alt="" focusX={next.focusX} focusY={next.focusY} parallax />
         <span className="wrap"><span>Next film</span><span className="serif">{next.title}</span></span>
-      </Link>
+      </Link>}
     </article>
   );
 }

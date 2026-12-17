@@ -42,7 +42,7 @@ export default function Portfolio() {
       <div className="filters">
         <div role="group" aria-label="Filter kategori">
           <button type="button" aria-pressed={!cat} onClick={() => set('category', '')}>All</button>
-          {categories.map((c) => <button key={c} type="button" aria-pressed={cat === c} onClick={() => set('category', c)}>{c}</button>)}
+          {categories.filter((c) => projects.some((p) => p.category === c)).map((c) => <button key={c} type="button" aria-pressed={cat === c} onClick={() => set('category', c)}>{c}</button>)}
         </div>
         <div role="group" aria-label="Tampilan">
           <button type="button" aria-pressed={view === 'grid'} onClick={() => set('view', '')}>Grid</button>
@@ -74,8 +74,8 @@ function Wall({ items, play }) {
         return (
           <li key={p.slug}>
             <Link to={`/portfolio/${p.slug}`} onClick={(e) => { if (run && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); run(); } }}>
-              <Still src={p.poster} alt={p.posterAlt} focusX={p.focusX} sizes="(max-width: 700px) 50vw, 33vw" reveal />
-              <span className="wall-text"><span className="serif">{p.title}</span><span>Dir. <Ph>{p.credits.director}</Ph></span>{run && <span className="wall-play">Play trailer</span>}</span>
+              <Still src={p.poster} alt={p.posterAlt} focusX={p.focusX} focusY={p.focusY} sizes="(max-width: 700px) 50vw, 33vw" reveal />
+              <span className="wall-text"><span className="serif">{p.title}</span>{p.credits.director && <span>Dir. <Ph>{p.credits.director}</Ph></span>}{run && <span className="wall-play">Play trailer</span>}</span>
             </Link>
           </li>
         );
