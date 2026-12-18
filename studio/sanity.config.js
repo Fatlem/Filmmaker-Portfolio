@@ -13,7 +13,7 @@ import { settings } from './schema/settings.js';
 
 export default defineConfig({
   name: 'default',
-  title: 'Filmmaker Portfolio',
+  title: 'Lazuardi Fadillah',
   projectId: cms.projectId,
   dataset: cms.dataset,
   basePath: '/studio',

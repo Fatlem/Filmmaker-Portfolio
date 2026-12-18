@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { getProject, sectionOf } from '../content/projects.js';
 import { nav, site } from '../content/site.js';
 import Link from './Link.jsx';
 import Ph from './Ph.jsx';
@@ -52,7 +53,10 @@ export default function Header() {
     return () => { document.removeEventListener('keydown', key); wide.removeEventListener('change', close); lock(false); };
   }, [open, lock]);
 
-  const current = (to) => (pathname === to || pathname.startsWith(`${to}/`) ? 'page' : undefined);
+  // di halaman detail film, menu asal film itu yang menyala
+  const film = pathname.startsWith('/portfolio/') && getProject(pathname.split('/')[2]);
+  const here = film ? (sectionOf(film) === 'short' ? '/short-movie' : '/commercial') : pathname;
+  const current = (to) => (here === to ? 'page' : undefined);
 
   return (
     <header className={`header ${hidden && !open ? 'is-hidden' : ''} ${solid || open ? 'is-solid' : ''}`}>
@@ -66,7 +70,7 @@ export default function Header() {
       </button>
       <div id="menu" ref={panel} className={`menu ${open ? 'is-open' : ''}`} inert={!open}>
         <nav aria-label="Menu">
-          {[{ to: '/', label: 'Home' }, ...nav].map((n, i) => (
+          {[{ to: '/', label: 'Home' }, ...nav, { to: '/contact', label: 'Contact' }].map((n, i) => (
             <Link key={n.to} to={n.to} style={{ '--i': i }} aria-current={(n.to === '/' ? pathname === '/' : current(n.to)) ? 'page' : undefined} onClick={() => setOpen(false)}>{n.label}</Link>
           ))}
         </nav>

@@ -7,8 +7,8 @@
  * dan tampilannya otomatis berubah normal.
  */
 export let site = {
-  brand: 'Filmmaker Portfolio',
-  name: '[Nama Filmmaker]',
+  brand: 'Lazuardi Fadillah',
+  name: 'Lazuardi Fadillah',
   tagline: 'Every Frame Tells a Story.',
   description: 'Portfolio film pendek, dokumenter, sinematografi, dan penyuntingan.',
 
@@ -44,10 +44,9 @@ export let site = {
 };
 
 export const nav = [
-  { to: '/about', label: 'About' },
-  { to: '/portfolio', label: 'Portfolio' },
-  { to: '/awards', label: 'Awards' },
-  { to: '/contact', label: 'Contact' },
+  { to: '/short-movie', label: 'Short Movie' },
+  { to: '/commercial', label: 'Commercial' },
+  { to: '/biograph', label: 'Biograph' },
 ];
 
 export const setSite = (v) => { site = v; };

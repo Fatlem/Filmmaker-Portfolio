@@ -39,7 +39,7 @@ export default function ProjectDetail() {
       </section>
 
       <section className="project-trailer wrap">
-        <h2>Trailer</h2>
+        <h2>Watch</h2>
         <VideoPlayer url={p.video} poster={p.stills[1]?.src || p.poster} title={p.title} />
       </section>
 

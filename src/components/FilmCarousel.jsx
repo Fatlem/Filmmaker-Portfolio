@@ -6,13 +6,13 @@ import Link from './Link.jsx';
 import Ph from './Ph.jsx';
 import { useMotion } from './Motion.jsx';
 
-// silinder butuh minimal lima frame; film yang sedikit diulang agar strip tetap penuh
+// silinder butuh minimal lima frame; film yang sedikit diulang agar carousel tetap penuh
 const reel = projects.length && projects.length < 5
   ? Array.from({ length: Math.ceil(5 / projects.length) }, () => projects).flat()
   : projects;
 const n = reel.length;
 
-/** Hero homepage: film strip 3D + judul + kontrol. `ready` = loader selesai. */
+/** Hero homepage: carousel 3D + judul + kontrol. `ready` = loader selesai. */
 export default function FilmCarousel({ ready, children }) {
   const [index, setIndex] = useState(0);
   const [mode, setMode] = useState('loading'); // loading | webgl | css
@@ -132,14 +132,18 @@ export default function FilmCarousel({ ready, children }) {
         <div className="deck">
           <img src={sized(p.poster, 640)} alt="" width="72" height="48" />
           <p aria-live="polite"><span className="deck-title">{p.title}</span><span className="muted">{p.category}</span></p>
-          <button type="button" onClick={() => step(-1)} aria-label="Film sebelumnya"><Arrow flip /></button>
-          <button type="button" onClick={() => step(1)} aria-label="Film berikutnya"><Arrow /></button>
+          <button type="button" onClick={() => step(-1)} aria-label="Film sebelumnya"><Chevron flip /></button>
+          <button type="button" onClick={() => step(1)} className="deck-next" aria-label="Film berikutnya"><Chevron /></button>
         </div>
-        <Link to={`/portfolio/${p.slug}`} className="btn">View project</Link>
+        <Link to={`/portfolio/${p.slug}`} className="btn">View project<Arrow /></Link>
       </div>
     </section>
   );
 }
+
+const Chevron = ({ flip }) => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={flip && { transform: 'scaleX(-1)' }}><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg>
+);
 
 export const Arrow = ({ flip }) => (
   <svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true" style={flip && { transform: 'scaleX(-1)' }}><path d="M0 6h18M13 1l5 5-5 5" /></svg>

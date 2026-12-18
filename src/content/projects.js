@@ -3,12 +3,12 @@
  * DAFTAR KARYA
  * ------------
  * Satu objek = satu film = satu halaman detail di /portfolio/<slug>.
- * Urutan di sini adalah urutan tampil di carousel dan halaman Portfolio.
+ * Urutan di sini adalah urutan tampil di carousel, Short Movie, dan Commercial.
  *
  *  slug      alamat halaman, huruf kecil dan tanda hubung
  *  category  salah satu dari `categories`
  *  poster    gambar utama 16:9. Taruh file di /public/media lalu tulis '/media/nama.jpg'
- *  video     tautan YouTube / Vimeo, atau file '/media/trailer.mp4'. Kosong = "belum tersedia"
+ *  video     tautan YouTube / Vimeo, atau file '/media/film.mp4'. Kosong = "belum tersedia"
  *  focusX    titik penting gambar saat dipotong sempit, 0 = kiri, 1 = kanan
  *  featured  true = muncul di Selected Works pada homepage
  *
@@ -24,6 +24,11 @@ export const categories = [
   'Video Editing',
   'Music Video',
 ];
+
+/** Halaman tempat film tampil: pilihan di CMS, atau ditebak dari kategorinya. */
+const COMMERCIAL = ['Commercial Video', 'Music Video', 'Videography'];
+export const sectionOf = (p) => p.section || (COMMERCIAL.includes(p.category) ? 'commercial' : 'short');
+export const inSection = (s) => projects.filter((p) => sectionOf(p) === s);
 
 const blank = {
   year: '20XX',
@@ -174,8 +179,8 @@ export let projects = [
 export const getProject = (slug) => projects.find((p) => p.slug === slug);
 
 export const getNextProject = (slug) => {
-  const i = projects.findIndex((p) => p.slug === slug);
-  return projects[(i + 1) % projects.length];
+  const list = inSection(sectionOf(getProject(slug)));
+  return list[(list.findIndex((p) => p.slug === slug) + 1) % list.length];
 };
 
 export const setProjects = (v) => { projects = v; };

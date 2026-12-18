@@ -1,6 +1,6 @@
-# Filmmaker Portfolio
+# Lazuardi Fadillah
 
-Website portfolio film: React + Vite, film strip 3D dengan three.js, smooth scroll dengan Lenis,
+Website portfolio film: React + Vite, carousel 3D dengan three.js, smooth scroll dengan Lenis,
 konten dari Sanity CMS.
 
 ## Menjalankan
@@ -20,9 +20,9 @@ Semua isi situs diedit di **/studio** (mis. `https://domain-kamu/studio`), tanpa
 
 | Menu | Isi |
 | --- | --- |
-| Film | Judul, gambar utama, still, trailer, kredit, behind the scenes. Geser untuk mengurutkan |
-| Penghargaan | Festival dan sertifikat. Kosong = section di homepage tidak tampil |
-| Halaman About | Foto, bio, pendidikan, pengalaman, skill, My Creative Approach |
+| Film | Judul, halaman (Short Movie / Commercial), gambar utama, still, link film, kredit, behind the scenes. Geser untuk mengurutkan |
+| Penghargaan | Festival dan sertifikat. Tampil di homepage dan Biograph. Kosong = tidak tampil |
+| Halaman About | Isi halaman Biograph. Foto, bio, pendidikan, pengalaman, skill, My Creative Approach |
 | Pengaturan situs & kontak | Nama, email, media sosial, WhatsApp, showreel, alamat form |
 
 - Perubahan baru tampil di situs setelah tombol **Publish** ditekan. Tunggu sekitar satu menit, lalu refresh.
@@ -43,6 +43,12 @@ Setiap domain baru harus didaftarkan: sanity.io/manage > API > CORS origins > Ad
 
 Isi `VITE_SANITY_PROJECT_ID` dan `VITE_SANITY_DATASET`. Keduanya bukan rahasia. Jangan pernah
 menaruh token Sanity di project ini. `VITE_CMS=off` memakai data contoh di `src/content/`.
+
+## Halaman
+
+`/short-movie` dan `/commercial` memutar video langsung di dalam kartu yang diklik. Pembagiannya dari isian **Tampil di halaman**;
+kalau kosong, kategori Commercial Video, Music Video, dan Videography masuk Commercial, sisanya Short Movie.
+Alamat lama `/portfolio`, `/about`, dan `/awards` dialihkan otomatis.
 
 ## Form Contact
 

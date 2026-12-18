@@ -32,7 +32,7 @@ function toProject(f) {
   const poster = toImage(f.poster, f.title);
   if (!poster || !f.title) return null;
   return {
-    slug: f.slug, title: f.title, category: f.category || '', year: f.year || '', duration: f.duration || '',
+    slug: f.slug, title: f.title, section: f.section || '', category: f.category || '', year: f.year || '', duration: f.duration || '',
     genre: f.genre || '', role: f.role || '', featured: !!f.featured, synopsis: f.synopsis || '',
     video: f.trailerUrl || f.trailerFile || '',
     poster: poster.src, posterAlt: poster.alt, focusX: poster.focusX, focusY: poster.focusY,

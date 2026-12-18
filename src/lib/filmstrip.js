@@ -5,7 +5,7 @@ import {
 import { clamp, mod } from './utils.js';
 
 /**
- * Film strip 3D: tiap frame melengkung di permukaan silinder yang sama.
+ * Carousel 3D: tiap gambar melengkung di permukaan silinder yang sama.
  * Kelas ini tidak tahu apa pun soal React; lihat components/FilmCarousel.jsx.
  */
 const SPAN = (52 * Math.PI) / 180; // lebar busur satu frame
@@ -41,20 +41,12 @@ const fragment = /* glsl */ `
     if (uRatio > fa) { float k = fa / uRatio; c.x *= k; o.x = clamp(uCx, k * .5, 1. - k * .5); } else c.y *= uRatio / fa;
     vec3 col = mix(vec3(.075), texture2D(uMap, c + o).rgb, uLoaded);
 
-    // perforasi
-    float N = floor(fa * 10.5); vec2 p = vec2((fract(uv.x * N) - .5) / N * fa, 0.);
-    float edge = min(uv.y, 1. - uv.y); p.y = edge - .05;
-    float d = rbox(p, vec2(.0245, .0215), .008);
-    float aa = fwidth(d) + .0006; float hole = smoothstep(-aa, aa, d);
-    // sudut frame sedikit membulat
-    float f = rbox(vec2((uv.x - .5) * fa, uv.y - .5), vec2(fa * .5, .5), .012);
-    float alpha = hole * (1. - smoothstep(-fwidth(f), 0., f));
+    float f = rbox(vec2((uv.x - .5) * fa, uv.y - .5), vec2(fa * .5, .5), .018);
+    float alpha = 1. - smoothstep(-fwidth(f), 0., f);
 
     float light = mix(.16, 1., smoothstep(.1, 1., vFacing));
     col *= light * mix(.62, 1., uFocus);
     col *= 1. - .62 * smoothstep(.46, .0, uv.y) * uFocus;
-    col *= 1. - .22 * smoothstep(.12, 0., edge);
-    float rim = smoothstep(.5, .46, abs(uv.x - .5)); col *= mix(.75, 1., rim);
     if (uMirror > .5) { alpha *= .34 * pow(max(0., 1. - uv.y * 1.7), 1.8); }
     gl_FragColor = vec4(col, alpha * uIntro);
   }`;

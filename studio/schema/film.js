@@ -22,6 +22,11 @@ export const film = () => defineType({
       description: 'Klik Generate setelah mengisi judul. Jangan diubah setelah link-nya dibagikan.',
       validation: (r) => r.required().error('Klik Generate untuk membuat alamat halaman.'),
     }),
+    defineField({
+      name: 'section', title: 'Tampil di halaman', type: 'string', group: 'main',
+      options: { list: [{ title: 'Short Movie', value: 'short' }, { title: 'Commercial', value: 'commercial' }], layout: 'radio', direction: 'horizontal' },
+      description: 'Kosong = mengikuti kategori: Commercial Video, Music Video, dan Videography masuk Commercial, sisanya Short Movie.',
+    }),
     defineField({ name: 'category', title: 'Kategori', type: 'string', group: 'main', options: { list: categories }, validation: (r) => r.required().error('Pilih satu kategori.') }),
     defineField({ name: 'year', title: 'Tahun produksi', type: 'string', group: 'main', placeholder: '2026' }),
     defineField({ name: 'duration', title: 'Durasi', type: 'string', group: 'main', placeholder: '12:30' }),
@@ -30,14 +35,14 @@ export const film = () => defineType({
     defineField({ name: 'synopsis', title: 'Sinopsis', type: 'text', rows: 5, group: 'main' }),
     defineField({ name: 'featured', title: 'Tampilkan di Selected Works homepage', type: 'boolean', group: 'main', initialValue: false, description: 'Homepage menampilkan empat film pertama yang dicentang.' }),
 
-    picture('poster', 'Gambar utama', { group: 'media', description: 'Mendatar 16:9, lebar minimal 1600 px. Dipakai di film strip homepage.', validation: (r) => r.required().error('Film tanpa gambar utama tidak ditampilkan di situs.') }),
+    picture('poster', 'Gambar utama', { group: 'media', description: 'Mendatar 16:9, lebar minimal 1600 px. Dipakai di homepage dan kartu video.', validation: (r) => r.required().error('Film tanpa gambar utama tidak ditampilkan di situs.') }),
     defineField({
-      name: 'trailerUrl', title: 'Link trailer', type: 'url', group: 'media', description: 'YouTube atau Vimeo.',
+      name: 'trailerUrl', title: 'Link film', type: 'url', group: 'media', description: 'YouTube atau Vimeo. Diputar saat kartu film diklik.',
       validation: (r) => r.custom((v) => !v || parseVideo(v) ? true : 'Link ini tidak dikenali. Pakai link video YouTube atau Vimeo.'),
     }),
     defineField({
       name: 'trailerFile', title: 'Atau unggah file video', type: 'file', group: 'media', options: { accept: 'video/mp4,video/webm' },
-      description: 'Hanya dipakai bila link trailer kosong. YouTube/Vimeo lebih hemat kuota.',
+      description: 'Hanya dipakai bila link film kosong. YouTube/Vimeo lebih hemat kuota.',
     }),
     pictures('stills', 'Galeri still film', { group: 'media', description: 'Tarik banyak file sekaligus ke sini. Geser untuk mengurutkan.' }),
 

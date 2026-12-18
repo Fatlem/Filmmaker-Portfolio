@@ -31,7 +31,7 @@ export default function Home({ ready }) {
       {featured.length > 0 && <section className="selected wrap">
         <div className="section-head" data-reveal>
           <h2>Selected Works</h2>
-          <Link className="line" to="/portfolio">All {projects.length} works</Link>
+          <Link className="line" to="/short-movie">All short movies</Link>
         </div>
         <div className="selected-grid">
           {featured.map((p, i) => <ProjectCard key={p.slug} p={p} parallax sizes={i % 3 === 0 ? '(max-width: 820px) 100vw, 60vw' : '(max-width: 820px) 100vw, 40vw'} />)}
@@ -40,7 +40,7 @@ export default function Home({ ready }) {
 
       {awards.length > 0 && (
         <section className="wrap home-awards">
-          <div className="section-head" data-reveal><h2>Awards</h2><Link className="line" to="/awards">All awards</Link></div>
+          <div className="section-head" data-reveal><h2>Awards</h2><Link className="line" to="/biograph">All awards</Link></div>
           <AwardsList items={awards.slice(0, 3)} />
         </section>
       )}
@@ -50,7 +50,7 @@ export default function Home({ ready }) {
         <div className="home-about-text" data-reveal>
           <h2 className="serif"><Ph>{site.name || 'About'}</Ph></h2>
           <p><Ph>{about.bio}</Ph></p>
-          <Link className="btn" to="/about">About the filmmaker</Link>
+          <Link className="btn" to="/biograph">Read the biograph</Link>
         </div>
       </section>
 

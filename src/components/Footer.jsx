@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer-cols">
         <p className="serif footer-line">{site.tagline}</p>
-        <ul>{nav.map((n) => <li key={n.to}><Link className="line" to={n.to}>{n.label}</Link></li>)}</ul>
+        <ul>{[...nav, { to: '/contact', label: 'Contact' }].map((n) => <li key={n.to}><Link className="line" to={n.to}>{n.label}</Link></li>)}</ul>
         <ul>{site.socials.map((s) => <li key={s.label}><Social s={s} label /></li>)}</ul>
         <ul>{site.contact.email && <li><Email /></li>}{site.contact.location && <li><Ph>{site.contact.location}</Ph></li>}</ul>
       </div>

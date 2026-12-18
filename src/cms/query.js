@@ -16,7 +16,7 @@ export const SITE_QUERY = /* groq */ `{
     approach[]{ title, text, image${image} }
   },
   "films": *[_type == "film" && defined(slug.current)] | order(orderRank asc){
-    title, "slug": slug.current, category, year, duration, genre, role, featured, synopsis,
+    title, "slug": slug.current, section, category, year, duration, genre, role, featured, synopsis,
     poster${image}, stills[]${image},
     trailerUrl, "trailerFile": trailerFile.asset->url,
     director, dop, editor, crew[]{ role, name },
