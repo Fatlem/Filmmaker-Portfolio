@@ -21,6 +21,7 @@ export default function Header() {
   const [solid, setSolid] = useState(false);
   const panel = useRef(null);
   const button = useRef(null);
+  const brand = useRef(null);
 
   useEffect(() => { setOpen(false); setHidden(false); }, [pathname]);
 
@@ -38,8 +39,8 @@ export default function Header() {
   useEffect(() => {
     lock(open);
     if (!open) return undefined;
-    const links = () => [button.current, ...panel.current.querySelectorAll('a')];
-    links()[1]?.focus();
+    const links = () => [brand.current, button.current, ...panel.current.querySelectorAll('a')];
+    links()[2]?.focus();
     const key = (e) => {
       if (e.key === 'Escape') { setOpen(false); button.current?.focus(); }
       if (e.key !== 'Tab') return;
@@ -60,7 +61,7 @@ export default function Header() {
 
   return (
     <header className={`header ${hidden && !open ? 'is-hidden' : ''} ${solid || open ? 'is-solid' : ''}`}>
-      <Link to="/" className="brand">{site.brand}</Link>
+      <Link to="/" className="brand" ref={brand} aria-label={`${site.brand}, ke homepage`} onClick={() => setOpen(false)}>{site.brand}</Link>
       <nav className="nav" aria-label="Navigasi utama">
         {nav.map((n) => <Link key={n.to} to={n.to} aria-current={current(n.to)}>{n.label}</Link>)}
       </nav>
@@ -70,8 +71,8 @@ export default function Header() {
       </button>
       <div id="menu" ref={panel} className={`menu ${open ? 'is-open' : ''}`} inert={!open}>
         <nav aria-label="Menu">
-          {[{ to: '/', label: 'Home' }, ...nav, { to: '/contact', label: 'Contact' }].map((n, i) => (
-            <Link key={n.to} to={n.to} style={{ '--i': i }} aria-current={(n.to === '/' ? pathname === '/' : current(n.to)) ? 'page' : undefined} onClick={() => setOpen(false)}>{n.label}</Link>
+          {nav.map((n, i) => (
+            <Link key={n.to} to={n.to} style={{ '--i': i }} aria-current={current(n.to)} onClick={() => setOpen(false)}>{n.label}</Link>
           ))}
         </nav>
         <p>{[site.contact.email, site.contact.location].filter(Boolean).map((x) => <span key={x}><Ph>{x}</Ph><br /></span>)}</p>

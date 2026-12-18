@@ -12,7 +12,7 @@ const reel = projects.length && projects.length < 5
   : projects;
 const n = reel.length;
 
-/** Hero homepage: carousel 3D + judul + kontrol. `ready` = loader selesai. */
+/** Hero homepage: carousel 3D + judul. Ganti film dengan geser, panah keyboard, atau klik gambar di sampingnya. `ready` = loader selesai. */
 export default function FilmCarousel({ ready, children }) {
   const [index, setIndex] = useState(0);
   const [mode, setMode] = useState('loading'); // loading | webgl | css
@@ -129,21 +129,11 @@ export default function FilmCarousel({ ready, children }) {
 
       <div className="hero-foot">
         {children}
-        <div className="deck">
-          <img src={sized(p.poster, 640)} alt="" width="72" height="48" />
-          <p aria-live="polite"><span className="deck-title">{p.title}</span><span className="muted">{p.category}</span></p>
-          <button type="button" onClick={() => step(-1)} aria-label="Film sebelumnya"><Chevron flip /></button>
-          <button type="button" onClick={() => step(1)} className="deck-next" aria-label="Film berikutnya"><Chevron /></button>
-        </div>
-        <Link to={`/portfolio/${p.slug}`} className="btn">View project<Arrow /></Link>
+        <p className="sr" aria-live="polite">{p.title}, {p.category}</p>
       </div>
     </section>
   );
 }
-
-const Chevron = ({ flip }) => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={flip && { transform: 'scaleX(-1)' }}><path d="M9.5 5.5 16 12l-6.5 6.5" /></svg>
-);
 
 export const Arrow = ({ flip }) => (
   <svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true" style={flip && { transform: 'scaleX(-1)' }}><path d="M0 6h18M13 1l5 5-5 5" /></svg>

@@ -8,7 +8,6 @@ import FilmCarousel from '../components/FilmCarousel.jsx';
 import Link from '../components/Link.jsx';
 import Ph from '../components/Ph.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
-import Ribbon from '../components/Ribbon.jsx';
 import Still from '../components/Still.jsx';
 import Timeline from '../components/Timeline.jsx';
 
@@ -25,10 +24,7 @@ export default function Home({ ready }) {
         <section className={`hero hero-empty ${ready ? 'is-ready' : ''}`}><h1 className="serif">{site.brand}</h1><p>Film pertama segera tayang.</p></section>
       )}
 
-      <section className="story">
-        {projects.length > 0 && <Ribbon />}
-        {site.clip && <ClipLoop src={site.clip} />}
-      </section>
+      {site.clip && <ClipLoop src={site.clip} />}
 
       {featured.length > 0 && <section className="selected wrap">
         <div className="section-head" data-reveal>
