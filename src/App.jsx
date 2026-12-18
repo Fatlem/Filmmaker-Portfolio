@@ -7,6 +7,7 @@ import Footer from './components/Footer.jsx';
 import Header from './components/Header.jsx';
 import Loader from './components/Loader.jsx';
 import { MotionProvider } from './components/Motion.jsx';
+import Achievement from './pages/Achievement.jsx';
 import Biograph from './pages/Biograph.jsx';
 import Contact from './pages/Contact.jsx';
 import Home from './pages/Home.jsx';
@@ -14,7 +15,7 @@ import NotFound from './pages/NotFound.jsx';
 import ProjectDetail from './pages/ProjectDetail.jsx';
 import Works from './pages/Works.jsx';
 
-const titles = { '/short-movie': 'Short Movie', '/commercial': 'Commercial', '/biograph': 'Biograph', '/contact': 'Contact' };
+const titles = { '/short-movie': 'Short Movie', '/commercial': 'Commercial', '/biograph': 'Biograph', '/achievement': 'Achievement', '/contact': 'Contact' };
 
 export default function App() {
   const [ready, setReady] = useState(false);
@@ -37,11 +38,12 @@ export default function App() {
           <Route path="/commercial" element={<Works key="commercial" section="commercial" title="Commercial" />} />
           <Route path="/portfolio/:slug" element={<ProjectDetail />} />
           <Route path="/biograph" element={<Biograph />} />
+          <Route path="/achievement" element={<Achievement />} />
           <Route path="/contact" element={<Contact />} />
           {/* alamat lama tetap hidup */}
           <Route path="/portfolio" element={<Navigate to="/short-movie" replace />} />
           <Route path="/about" element={<Navigate to="/biograph" replace />} />
-          <Route path="/awards" element={<Navigate to="/biograph" replace />} />
+          <Route path="/awards" element={<Navigate to="/achievement" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

@@ -7,6 +7,7 @@ import { SITE_QUERY } from './query.js';
 
 const CACHE = `fp-cms-${cms.projectId}-${cms.dataset}`;
 const round = Math.round;
+const SAMPLE_CLIP = site.clip;
 
 /** Gambar Sanity -> { src, alt, focusX, focusY }. Crop dan titik fokus dari editor ikut dipakai. */
 export function toImage(i, alt = '') {
@@ -50,6 +51,8 @@ export function applyContent(d) {
     name: s.name || '',
     tagline: s.tagline || site.tagline,
     showreel: s.showreel || '',
+    // selama keterangan placeholder masih menyala, clip contoh mengisi tempat yang kosong
+    clip: s.clip || (s.showPlaceholderNotice ? SAMPLE_CLIP : ''),
     formEndpoint: s.formEndpoint || '',
     contact: { email: s.email || '', location: s.location || '', image: toImage(s.contactImage) },
     aboutImage: toImage(s.aboutImage),

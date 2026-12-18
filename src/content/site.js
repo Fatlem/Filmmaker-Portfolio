@@ -16,6 +16,9 @@ export let site = {
   // Sarankan 10–20 detik, 1280x720, di bawah 5 MB. Kosong = latar dari still film.
   showreel: '',
 
+  // Video clip berulang di bawah deretan foto homepage.
+  clip: '/media/clip-contoh.mp4',
+
   // Jam di header. Pakai nama zona IANA.
   timezone: 'Asia/Jakarta',
   timezoneLabel: 'WIB',
@@ -47,6 +50,7 @@ export const nav = [
   { to: '/short-movie', label: 'Short Movie' },
   { to: '/commercial', label: 'Commercial' },
   { to: '/biograph', label: 'Biograph' },
+  { to: '/achievement', label: 'Achievement' },
 ];
 
 export const setSite = (v) => { site = v; };

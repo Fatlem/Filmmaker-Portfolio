@@ -1,9 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { about } from '../content/about.js';
-import { awards } from '../content/awards.js';
 import { site } from '../content/site.js';
-import AwardsList from '../components/AwardsList.jsx';
-import Link from '../components/Link.jsx';
 import PageTitle from '../components/PageTitle.jsx';
 import Ph from '../components/Ph.jsx';
 import Still from '../components/Still.jsx';
@@ -32,16 +29,9 @@ export default function Biograph() {
           {about.skills.length > 0 && <div data-reveal><h2>Skills</h2><p className="words">{about.skills.map((s) => <span key={s}><Ph>{s}</Ph></span>)}</p></div>}
           {about.software.length > 0 && <div data-reveal><h2>Software</h2><p className="words">{about.software.map((s) => <span key={s}><Ph>{s}</Ph></span>)}</p></div>}
         </section>
-
-        {awards.length > 0 && <section className="bio-awards"><h2>Awards</h2><AwardsList items={awards} /></section>}
       </div>
 
       {about.approach.length > 0 && <Approach />}
-
-      <section className="home-contact wrap">
-        <p data-reveal>Tertarik bekerja bersama?</p>
-        <Link to="/contact" className="giant-link" data-reveal>Let’s talk</Link>
-      </section>
     </>
   );
 }

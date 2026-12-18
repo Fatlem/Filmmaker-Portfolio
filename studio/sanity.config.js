@@ -22,7 +22,7 @@ export default defineConfig({
       title: 'Konten',
       structure: (S, context) => S.list().title('Konten').items([
         orderableDocumentListDeskItem({ type: 'film', title: 'Film (geser untuk mengurutkan)', icon: PlayIcon, S, context }),
-        S.documentTypeListItem('award').title('Penghargaan').icon(StarIcon),
+        S.documentTypeListItem('award').title('Achievement').icon(StarIcon),
         S.divider(),
         S.listItem().singleton('aboutPage'),
         S.listItem().singleton('siteSettings'),

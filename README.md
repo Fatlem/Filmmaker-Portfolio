@@ -21,7 +21,7 @@ Semua isi situs diedit di **/studio** (mis. `https://domain-kamu/studio`), tanpa
 | Menu | Isi |
 | --- | --- |
 | Film | Judul, halaman (Short Movie / Commercial), gambar utama, still, link film, kredit, behind the scenes. Geser untuk mengurutkan |
-| Penghargaan | Festival dan sertifikat. Tampil di homepage dan Biograph. Kosong = tidak tampil |
+| Achievement | Penghargaan, festival, dan sertifikat. Kosong = section di homepage tidak tampil |
 | Halaman About | Isi halaman Biograph. Foto, bio, pendidikan, pengalaman, skill, My Creative Approach |
 | Pengaturan situs & kontak | Nama, email, media sosial, WhatsApp, showreel, alamat form |
 
@@ -46,7 +46,7 @@ menaruh token Sanity di project ini. `VITE_CMS=off` memakai data contoh di `src/
 
 ## Halaman
 
-`/short-movie` dan `/commercial` memutar video langsung di dalam kartu yang diklik. Pembagiannya dari isian **Tampil di halaman**;
+`/short-movie` dan `/commercial` menampilkan kartu film: klik kartu membuka detail, tombol play memutar film di dalam kartu. Pembagiannya dari isian **Tampil di halaman**;
 kalau kosong, kategori Commercial Video, Music Video, dan Videography masuk Commercial, sisanya Short Movie.
 Alamat lama `/portfolio`, `/about`, dan `/awards` dialihkan otomatis.
 

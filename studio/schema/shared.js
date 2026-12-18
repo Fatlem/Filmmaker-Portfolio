@@ -14,14 +14,15 @@ export const pictures = (name, title, extra = {}) => defineField({
   ...extra,
 });
 
-export const history = (name, title, labels) => defineField({
-  name, title, type: 'array',
+export const history = (name, title, labels, { note, ...extra } = {}) => defineField({
+  name, title, type: 'array', ...extra,
   of: [defineArrayMember({
     type: 'object',
     fields: [
       defineField({ name: 'title', title: labels[0], type: 'string', validation: (r) => r.required() }),
       defineField({ name: 'place', title: labels[1], type: 'string' }),
       defineField({ name: 'period', title: 'Tahun', type: 'string', placeholder: '2022 – 2026' }),
+      ...(note ? [defineField({ name: 'note', title: note, type: 'text', rows: 2 })] : []),
     ],
     preview: { select: { title: 'title', subtitle: 'place' } },
   })],

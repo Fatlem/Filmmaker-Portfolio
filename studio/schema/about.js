@@ -9,7 +9,7 @@ export const about = defineType({
     defineField({ name: 'bio', title: 'Deskripsi singkat', type: 'text', rows: 5, description: 'Tampil juga di homepage. Dua atau tiga kalimat cukup.' }),
     defineField({ name: 'interest', title: 'Ketertarikan di sinematografi', type: 'text', rows: 4 }),
     history('education', 'Pendidikan', ['Program studi', 'Kampus']),
-    history('experience', 'Pengalaman produksi', ['Posisi', 'Judul produksi / rumah produksi']),
+    history('experience', 'Pengalaman produksi', ['Posisi', 'Judul produksi / rumah produksi'], { note: 'Keterangan singkat (opsional)', description: 'Tampil sebagai timeline di homepage dan di halaman Biograph. Geser untuk mengurutkan.' }),
     tags('skills', 'Keahlian'),
     tags('software', 'Software'),
     defineField({

@@ -6,13 +6,13 @@ export const SITE_QUERY = /* groq */ `{
     brand, name, tagline, email, location, formEndpoint, showPlaceholderNotice,
     socials[]{ label, handle, url },
     contactImage${image}, aboutImage${image},
-    "showreel": showreel.asset->url
+    "showreel": showreel.asset->url, "clip": homeClip.asset->url
   },
   "about": *[_id == "aboutPage"][0]{
     bio, interest, skills, software,
     portrait${image},
     education[]{ title, place, period },
-    experience[]{ title, place, period },
+    experience[]{ title, place, period, note },
     approach[]{ title, text, image${image} }
   },
   "films": *[_type == "film" && defined(slug.current)] | order(orderRank asc){

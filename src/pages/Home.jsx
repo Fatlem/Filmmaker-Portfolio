@@ -3,12 +3,14 @@ import { about } from '../content/about.js';
 import { projects } from '../content/projects.js';
 import { site } from '../content/site.js';
 import AwardsList from '../components/AwardsList.jsx';
+import ClipLoop from '../components/ClipLoop.jsx';
 import FilmCarousel from '../components/FilmCarousel.jsx';
 import Link from '../components/Link.jsx';
 import Ph from '../components/Ph.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
 import Ribbon from '../components/Ribbon.jsx';
 import Still from '../components/Still.jsx';
+import Timeline from '../components/Timeline.jsx';
 
 export default function Home({ ready }) {
   const picked = projects.filter((p) => p.featured);
@@ -25,7 +27,7 @@ export default function Home({ ready }) {
 
       <section className="story">
         {projects.length > 0 && <Ribbon />}
-        <h2 className="serif" data-reveal>Every Frame<br />Tells a Story.</h2>
+        {site.clip && <ClipLoop src={site.clip} />}
       </section>
 
       {featured.length > 0 && <section className="selected wrap">
@@ -38,9 +40,16 @@ export default function Home({ ready }) {
         </div>
       </section>}
 
+      {about.experience.length > 0 && (
+        <section className="wrap home-timeline">
+          <h2 data-reveal>Work timeline</h2>
+          <Timeline items={about.experience} />
+        </section>
+      )}
+
       {awards.length > 0 && (
         <section className="wrap home-awards">
-          <div className="section-head" data-reveal><h2>Awards</h2><Link className="line" to="/biograph">All awards</Link></div>
+          <div className="section-head" data-reveal><h2>Achievement</h2><Link className="line" to="/achievement">All achievements</Link></div>
           <AwardsList items={awards.slice(0, 3)} />
         </section>
       )}
@@ -52,11 +61,6 @@ export default function Home({ ready }) {
           <p><Ph>{about.bio}</Ph></p>
           <Link className="btn" to="/biograph">Read the biograph</Link>
         </div>
-      </section>
-
-      <section className="home-contact wrap">
-        <p data-reveal>Punya cerita yang ingin difilmkan?</p>
-        <Link to="/contact" className="giant-link" data-reveal>Let’s talk</Link>
       </section>
     </>
   );

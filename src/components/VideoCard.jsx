@@ -13,8 +13,8 @@ const Frames = () => (
 const Close = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>;
 
 /**
- * Kartu video: klik gambar atau ikon play, filmnya diputar di dalam kartu itu juga.
- * Judul membuka halaman film, ikon bingkai membuka still.
+ * Kartu film: klik kartu membuka halaman detail. Hanya tombol play yang memutar
+ * filmnya, langsung di dalam kartu. Ikon bingkai membuka still.
  */
 export default function VideoCard({ p, playing, onPlay, onStop, onStills, sizes }) {
   const [peek, setPeek] = useState(false);
@@ -26,7 +26,7 @@ export default function VideoCard({ p, playing, onPlay, onStop, onStills, sizes 
   // fokus keyboard ikut pindah: ke tombol tutup saat mulai, kembali ke kartu saat ditutup
   useEffect(() => {
     if (playing) card.current.querySelector('.vcard-close').focus({ preventScroll: true });
-    else if (was.current && document.activeElement === document.body) card.current.querySelector('.vcard-hit').focus({ preventScroll: true });
+    else if (was.current && (document.activeElement === document.body || card.current.contains(document.activeElement))) card.current.querySelector('.vcard-play').focus({ preventScroll: true });
     was.current = playing;
   }, [playing]);
 
@@ -37,13 +37,12 @@ export default function VideoCard({ p, playing, onPlay, onStop, onStills, sizes 
       {playing && v?.type === 'embed' && <iframe src={v.src} title={p.title} allow="autoplay; fullscreen; picture-in-picture" />}
       {playing && v?.type === 'file' && <video className="vcard-film" src={v.src} controls autoPlay playsInline />}
       {playing && !v && <p className="vcard-none" role="status">Video belum tersedia</p>}
-      {!playing && <button type="button" className="vcard-hit" onClick={onPlay} aria-label={`Putar ${p.title}`} data-cursor="Play" />}
-      {(!playing || !v) && <h2><Link to={`/portfolio/${p.slug}`}>{p.title}</Link></h2>}
+      {!playing && <h2><Link to={`/portfolio/${p.slug}`} data-cursor="View">{p.title}</Link></h2>}
       <div className="vcard-icons">
         {playing ? <button type="button" className="vcard-close" onClick={onStop} aria-label={`Tutup ${p.title}`}><Close /></button> : (
           <>
             {p.stills.length > 0 && <button type="button" onClick={onStills} aria-label={`Lihat still ${p.title}`} title="Film stills"><Frames /></button>}
-            <span aria-hidden="true"><Play /></span>
+            <button type="button" className="vcard-play" onClick={onPlay} aria-label={`Putar ${p.title}`} title="Play"><Play /></button>
           </>
         )}
       </div>

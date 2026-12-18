@@ -33,6 +33,7 @@ export const settings = defineType({
     }),
 
     picture('aboutImage', 'Gambar bagian profil', { group: 'home' }),
+    defineField({ name: 'homeClip', title: 'Video clip homepage', type: 'file', group: 'home', options: { accept: 'video/mp4,video/webm' }, description: 'Clip yang sudah diedit. Diputar berulang tanpa suara di bawah deretan foto. Mendatar 16:9, 1280x720 atau 1920x1080, sebaiknya di bawah 15 MB.' }),
     defineField({ name: 'showreel', title: 'Showreel latar homepage', type: 'file', group: 'home', options: { accept: 'video/mp4,video/webm' }, description: 'Opsional, diputar tanpa suara. 10–20 detik, 1280x720, di bawah 5 MB.' }),
   ],
   preview: { prepare: () => ({ title: 'Pengaturan situs & kontak' }) },

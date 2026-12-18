@@ -12,7 +12,7 @@ export default function Works({ section, title }) {
   const [at, setAt] = useState(null);
   return (
     <div className="wrap">
-      <PageTitle note={<>{items.length} {items.length === 1 ? 'film' : 'films'}<br />Click to play</>}>{title}</PageTitle>
+      <PageTitle note={<>{items.length} {items.length === 1 ? 'film' : 'films'}<br />Selected works</>}>{title}</PageTitle>
       <div className="videos">
         {items.map((p) => (
           <VideoCard key={p.slug} p={p} sizes="(max-width: 700px) 100vw, 50vw" playing={playing === p.slug} onPlay={() => setPlaying(p.slug)} onStop={() => setPlaying(null)} onStills={() => { setFilm(p); setAt(0); }} />

@@ -3,7 +3,7 @@ import { StarIcon } from '@sanity/icons/Star';
 import { picture } from './shared.js';
 
 export const award = defineType({
-  name: 'award', title: 'Penghargaan', type: 'document', icon: StarIcon,
+  name: 'award', title: 'Achievement', type: 'document', icon: StarIcon,
   fields: [
     defineField({ name: 'award', title: 'Nama penghargaan', type: 'string', validation: (r) => r.required() }),
     defineField({ name: 'festival', title: 'Festival / penyelenggara', type: 'string', validation: (r) => r.required() }),
